@@ -2,7 +2,7 @@
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const GarminConnect = require("garmin-connect").default;
+const { GarminConnect } = require("garmin-connect");
 const {
   Archive,
   FORMAT_EXTENSIONS,
