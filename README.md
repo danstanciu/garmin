@@ -10,13 +10,17 @@ Requires Node.js 18 or newer.
 npm install
 ```
 
-Set your Garmin credentials for the first login. Garmin's token cache is reused afterward, so the password is not needed on later runs unless the session expires.
+Create `%USERPROFILE%\.garmin` with your Garmin credentials for the first login. Garmin's token cache is reused afterward, so the password is not needed on later runs unless the session expires.
 
 ```powershell
-$env:GARMIN_EMAIL = "you@example.com"
-$env:GARMIN_PASSWORD = "your-password"
+@"
+GARMIN_EMAIL=you@example.com
+GARMIN_PASSWORD=your-password
+"@ | Set-Content "$HOME\.garmin"
 npm start
 ```
+
+Environment variables `GARMIN_EMAIL` and `GARMIN_PASSWORD` remain supported as a fallback.
 
 The default archive is `~/GarminActivities`:
 

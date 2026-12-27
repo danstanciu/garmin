@@ -2,17 +2,21 @@
 
 ## Authentication
 
-The app reads `GARMIN_EMAIL` and `GARMIN_PASSWORD` only when it needs to log in. After a successful login, the `garmin-connect` library stores OAuth tokens in the directory passed by `--tokenstore` (default: `~/.garminconnect`). Subsequent runs reuse those tokens. If they expire, set the credentials again and the app will refresh them.
+The app reads credentials from `%USERPROFILE%\.garmin` only when it needs to log in. Use this key/value format:
 
 PowerShell:
 
 ```powershell
-$env:GARMIN_EMAIL = "you@example.com"
-$env:GARMIN_PASSWORD = "your-password"
+@"
+GARMIN_EMAIL=you@example.com
+GARMIN_PASSWORD=your-password
+"@ | Set-Content "$HOME\.garmin"
 npm start
 ```
 
-Do not commit credentials or the token directory.
+After a successful login, the `garmin-connect` library stores OAuth tokens in the directory passed by `--tokenstore` (default: `~/.garminconnect`). Subsequent runs reuse those tokens. If they expire, update `.garmin` and the app will refresh them. Environment variables with the same names are supported as a fallback.
+
+Do not commit `.garmin` or the token directory. Keep the file accessible only to your Windows user.
 
 ## Date selection
 

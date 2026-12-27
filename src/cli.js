@@ -10,6 +10,7 @@ const {
   parseMonth,
   previousMonth,
 } = require("./archive");
+const { readCredentials } = require("./credentials");
 
 function parseArgs(argv) {
   const args = {
@@ -48,8 +49,9 @@ Options:
 }
 
 async function connect(args) {
-  const username = process.env.GARMIN_EMAIL;
-  const password = process.env.GARMIN_PASSWORD;
+  const fileCredentials = await readCredentials(path.join(os.homedir(), ".garmin"));
+  const username = fileCredentials.username || process.env.GARMIN_EMAIL;
+  const password = fileCredentials.password || process.env.GARMIN_PASSWORD;
   const client = new GarminConnect({ username, password });
   const tokenFiles = [
     path.join(args.tokenstore, "oauth1_token.json"),

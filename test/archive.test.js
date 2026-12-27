@@ -5,6 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const AdmZip = require("adm-zip");
 const { Archive, extractFit, parseMonth, previousMonth } = require("../src/archive");
+const { readCredentials } = require("../src/credentials");
 
 test("calculates calendar months", () => {
   assert.equal(previousMonth(new Date(2026, 11, 26)).label, "2026-11");
@@ -34,5 +35,16 @@ test("skips an activity on a second sync", async () => {
   assert.deepEqual(await archive.sync([activity], download), { downloaded: 1, skipped: 0 });
   assert.deepEqual(await archive.sync([activity], download), { downloaded: 0, skipped: 1 });
   assert.equal(downloads, 1);
+  await fs.rm(root, { recursive: true, force: true });
+});
+
+test("reads credentials from a key/value file", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "garmin-test-"));
+  const file = path.join(root, ".garmin");
+  await fs.writeFile(file, "# Garmin login\nGARMIN_EMAIL=user@example.com\nGARMIN_PASSWORD=secret\n");
+  assert.deepEqual(await readCredentials(file), {
+    username: "user@example.com",
+    password: "secret",
+  });
   await fs.rm(root, { recursive: true, force: true });
 });
