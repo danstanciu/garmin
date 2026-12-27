@@ -7,8 +7,8 @@ const {
   Archive,
   FORMAT_EXTENSIONS,
   extractFit,
+  last30Days,
   parseMonth,
-  previousMonth,
 } = require("./archive");
 const { readCredentials } = require("./credentials");
 
@@ -42,7 +42,7 @@ function printHelp() {
   console.log(`Usage: garmin-activity-downloader [options]
 
 Options:
-  --month YYYY-MM       month to sync (default: previous calendar month)
+  --month YYYY-MM       calendar month to sync (default: rolling last 30 days)
   --output DIRECTORY    archive directory (default: %USERPROFILE%\\garmin)
   --format FORMAT       fit, original, tcx, gpx, or kml (default: fit)
   --tokenstore DIRECTORY Garmin token directory (default: ~/.garminconnect)`);
@@ -100,7 +100,7 @@ async function downloadActivity(client, activity, format) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const month = args.month ? parseMonth(args.month) : previousMonth();
+  const month = args.month ? parseMonth(args.month) : last30Days();
   const client = await connect(args);
   const activities = await getActivities(client, month);
   const archive = new Archive(path.resolve(args.output), args.format);

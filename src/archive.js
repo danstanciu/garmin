@@ -23,6 +23,15 @@ function previousMonth(today = new Date()) {
   };
 }
 
+function last30Days(today = new Date()) {
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 29);
+  return {
+    start: formatDate(start),
+    end: formatDate(today),
+    label: `${formatDate(start)} to ${formatDate(today)}`,
+  };
+}
+
 function parseMonth(value) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) {
     throw new Error("month must use YYYY-MM format");
@@ -185,6 +194,7 @@ module.exports = {
   FORMAT_EXTENSIONS,
   extractFit,
   parseMonth,
+  last30Days,
   previousMonth,
   atomicWrite,
 };

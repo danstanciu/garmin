@@ -1,6 +1,6 @@
 # Garmin Activity Downloader
 
-A small command-line app that archives FIT activities from the previous calendar month and does not download an activity again once its local file is present and recorded in the manifest.
+A small command-line app that archives FIT activities from the last 30 days and does not download an activity again once its local file is present and recorded in the manifest.
 
 ## Setup
 

@@ -20,9 +20,9 @@ Do not commit `.garmin` or the token directory. Keep the file accessible only to
 
 ## Date selection
 
-With no `--month` option, the app downloads the previous calendar month. For example, a run on December 26, 2026 downloads activities from November 1 through November 30, 2026.
+With no `--month` option, the app downloads a rolling 30-day window: today plus the previous 29 days. For example, a run on December 26, 2026 downloads activities from November 27 through December 26, 2026.
 
-To sync a specific month:
+To sync a specific calendar month instead:
 
 ```powershell
 npm start -- --month 2026-11

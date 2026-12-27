@@ -4,12 +4,17 @@ const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
 const AdmZip = require("adm-zip");
-const { Archive, extractFit, parseMonth, previousMonth } = require("../src/archive");
+const { Archive, extractFit, last30Days, parseMonth, previousMonth } = require("../src/archive");
 const { readCredentials } = require("../src/credentials");
 
 test("calculates calendar months", () => {
   assert.equal(previousMonth(new Date(2026, 11, 26)).label, "2026-11");
   assert.equal(parseMonth("2026-02").end, "2026-02-28");
+  assert.deepEqual(last30Days(new Date(2026, 11, 26)), {
+    start: "2026-11-27",
+    end: "2026-12-26",
+    label: "2026-11-27 to 2026-12-26",
+  });
 });
 
 test("extracts FIT from Garmin original ZIP", () => {
