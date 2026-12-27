@@ -28,6 +28,18 @@ To sync a specific calendar month instead:
 npm start -- --month 2026-11
 ```
 
+## Command-line parameters
+
+| Parameter | Default | Description |
+| --- | --- | --- |
+| `--month YYYY-MM` | Rolling last 30 days | Syncs the specified calendar month. |
+| `--output DIRECTORY` | `%USERPROFILE%\garmin` | Root archive directory; created automatically. |
+| `--format FORMAT` | `fit` | One of `fit`, `original`, `tcx`, `gpx`, or `kml`. |
+| `--tokenstore DIRECTORY` | `%USERPROFILE%\.garminconnect` | OAuth token directory used by `garmin-connect`. |
+| `--help` / `-h` | — | Prints the parameter summary and exits. |
+
+There are no positional arguments. Run `npm start -- --help` to display the parameter summary in the terminal.
+
 ## Archive layout
 
 The default output directory is `%USERPROFILE%\garmin`. It is created automatically when the first activity is downloaded. Each activity is stored below its activity date:

@@ -42,3 +42,15 @@ npx garmin-activity-downloader --month 2026-11 --output D:\Garmin --format gpx
 ```
 
 The default `fit` format requests Garmin's original ZIP and extracts its FIT file. Supported alternatives are `original` (the ZIP), `tcx`, `gpx`, and `kml`.
+
+## Parameters and defaults
+
+| Parameter | Default | Description |
+| --- | --- | --- |
+| `--month YYYY-MM` | Rolling last 30 days | Syncs a specific calendar month instead of the default date range. |
+| `--output DIRECTORY` | `%USERPROFILE%\garmin` | Root folder for activity files, metadata, and `.manifest.json`. Created automatically. |
+| `--format FORMAT` | `fit` | Download format: `fit`, `original`, `tcx`, `gpx`, or `kml`. FIT is extracted from Garmin's original ZIP. |
+| `--tokenstore DIRECTORY` | `%USERPROFILE%\.garminconnect` | Folder containing Garmin OAuth token files. Created by the Garmin library after login. |
+| `--help` / `-h` | — | Displays command help and exits. |
+
+Authentication is read from `%USERPROFILE%\.garmin` when credentials are needed, using `GARMIN_EMAIL` and `GARMIN_PASSWORD` entries. The same environment variables are fallback options.
