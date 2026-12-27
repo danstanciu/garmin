@@ -1,0 +1,21 @@
+{
+  "name": "garmin-activity-downloader",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Download the previous month's Garmin Connect activities without duplicates.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "garmin-connect": "^1.4.1"
+  },
+  "bin": {
+    "garmin-activity-downloader": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  }
+}
