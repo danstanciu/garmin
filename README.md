@@ -22,10 +22,10 @@ npm start
 
 Environment variables `GARMIN_EMAIL` and `GARMIN_PASSWORD` remain supported as a fallback.
 
-The default archive is `~/GarminActivities`:
+The default archive is `%USERPROFILE%\garmin`:
 
 ```text
-GarminActivities/
+garmin/
   .manifest.json
   2026/
     11/

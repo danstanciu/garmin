@@ -30,10 +30,10 @@ npm start -- --month 2026-11
 
 ## Archive layout
 
-The default output directory is `~/GarminActivities`. Each activity is stored below its activity date:
+The default output directory is `%USERPROFILE%\garmin`. It is created automatically when the first activity is downloaded. Each activity is stored below its activity date:
 
 ```text
-GarminActivities/
+garmin/
   .manifest.json
   2026/
     11/

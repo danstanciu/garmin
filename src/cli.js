@@ -14,7 +14,7 @@ const { readCredentials } = require("./credentials");
 
 function parseArgs(argv) {
   const args = {
-    output: path.join(os.homedir(), "GarminActivities"),
+    output: path.join(os.homedir(), "garmin"),
     tokenstore: path.join(os.homedir(), ".garminconnect"),
     format: "fit",
     month: null,
@@ -43,7 +43,7 @@ function printHelp() {
 
 Options:
   --month YYYY-MM       month to sync (default: previous calendar month)
-  --output DIRECTORY    archive directory (default: ~/GarminActivities)
+  --output DIRECTORY    archive directory (default: %USERPROFILE%\\garmin)
   --format FORMAT       fit, original, tcx, gpx, or kml (default: fit)
   --tokenstore DIRECTORY Garmin token directory (default: ~/.garminconnect)`);
 }
