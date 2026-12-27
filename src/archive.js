@@ -154,7 +154,7 @@ class Archive {
     }
   }
 
-  async sync(activities, download) {
+  async sync(activities, download, logger) {
     const result = { downloaded: 0, skipped: 0 };
     const seen = new Set();
     for (const activity of activities) {
@@ -163,6 +163,7 @@ class Archive {
       seen.add(id);
       if (await this.isDownloaded(id)) {
         result.skipped++;
+        await logger?.write("Skipped existing activity", { activityId: id });
         continue;
       }
 
@@ -179,6 +180,10 @@ class Archive {
         };
         await this.saveManifest();
         result.downloaded++;
+        await logger?.write("Archived activity", {
+          activityId: id,
+          path: path.relative(this.root, target),
+        });
       } catch (error) {
         await fs.rm(target, { force: true });
         await fs.rm(metadata, { force: true });

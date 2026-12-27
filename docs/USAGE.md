@@ -36,9 +36,18 @@ npm start -- --month 2026-11
 | `--output DIRECTORY` | `%USERPROFILE%\garmin` | Root archive directory; created automatically. |
 | `--format FORMAT` | `fit` | One of `fit`, `original`, `tcx`, `gpx`, or `kml`. |
 | `--tokenstore DIRECTORY` | `%USERPROFILE%\.garminconnect` | OAuth token directory used by `garmin-connect`. |
+| `--debug` | Disabled | Writes a detailed diagnostic log to `<output>\garmin-debug.log`; secrets are excluded. |
 | `--help` / `-h` | — | Prints the parameter summary and exits. |
 
 There are no positional arguments. Run `npm start -- --help` to display the parameter summary in the terminal.
+
+When debugging, run:
+
+```powershell
+npm start -- --debug
+```
+
+The log is append-only and includes authentication mode, activity-page retrieval, selected activity count, skipped/downloaded activity IDs, output paths, byte counts, and full error stack traces.
 
 ## Archive layout
 
